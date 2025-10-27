@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Stock Watchlist</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        h1 { color: #0074D9; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+        input, select { padding: 6px; margin: 4px; }
+        button { background: #0074D9; color: white; border: none; padding: 8px 12px; cursor: pointer; }
+        button:hover { background: #005fa3; }
+    </style>
+</head>
+<body>
+<h1>📈 My Stock Watchlist</h1>
+
+
+<form action="/add" method="post">
+    <label>User:</label>
+    <select name="userId">
+        <option th:each="user : ${users}"
+                th:value="${user.id}"
+                th:text="${user.name}"></option>
+    </select>
+
+    <label>Stock:</label>
+    <select name="stockId">
+        <option th:each="stock : ${stocks}"
+                th:value="${stock.id}"
+                th:text="${stock.symbol}"></option>
+    </select>
+
+    <label>Target Price:</label>
+    <input type="number" step="0.01" name="targetPrice" required>
+
+    <label>Note:</label>
+    <input type="text" name="note">
+
+    <button type="submit">Add to Watchlist</button>
+</form>
+
+
+<table>
+    <tr>
+        <th>User</th>
+        <th>Stock</th>
+        <th>Current Price</th>
+        <th>Target</th>
+        <th>Note</th>
+    </tr>
+    <tr th:each="w : ${watchlists}">
+        <td th:text="${w.user.name}"></td>
+        <td th:text="${w.stock.symbol}"></td>
+        <td th:text="${w.stock.currentPrice}"></td>
+        <td th:text="${w.targetPrice}"></td>
+        <td th:text="${w.note}"></td>
+    </tr>
+</table>
+</body>
+</html>
